@@ -27,9 +27,9 @@ namespace CanvasForge::Engine {
       m_Window->m_width = 1080;
       m_Window->Init(_mode);
       m_Window->SetTitle(_title);
-      m_Renderer->Init();
 
       /* Setup Renderer */
+      m_Renderer->Init();
       
 
     }
