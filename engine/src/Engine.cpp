@@ -9,7 +9,7 @@ namespace CanvasForge::Engine {
   uint32_t Engine::m_statusCode;
   bool Engine::m_isRunning;
   Application* Engine::m_app;
-  Renderer* Engine::m_Renderer;
+  IRenderer* Engine::m_Renderer;
 
   uint32_t Engine::Init(Application* _app, std::string _title, uint32_t _width, uint32_t _height, RenderMode _mode, RenderAPI _api) {
     /* Setup */
@@ -55,6 +55,10 @@ namespace CanvasForge::Engine {
       m_app->Shutdown();
       delete m_app;
       m_app = nullptr;
+    }
+
+    if (_api != RenderAPI::None) {
+      m_Renderer->ShutDown();
       m_Window->ShutDown();
     }
 

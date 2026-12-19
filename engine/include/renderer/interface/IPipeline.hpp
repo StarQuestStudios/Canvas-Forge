@@ -2,13 +2,9 @@
 #include "CFpch.hpp"
 
 namespace CanvasForge::Engine {
-
-  class Texture {
+  class IPipeline {
   public:
-    Texture() {}
-    virtual ~Texture() {}
-
-  private:
-    
+    IPipeline() {}
+    virtual ~IPipeline() {}
   };
 }

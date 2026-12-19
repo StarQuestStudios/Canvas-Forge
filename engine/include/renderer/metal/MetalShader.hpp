@@ -1,21 +1,20 @@
-#ifdef __APPLE__ && CF_RENDERAPI_METAL
+#if defined(__APPLE__) && defined(CF_RENDERAPI_METAL)
 #pragma once
 #include "CFpch.hpp"
-#include "renderer/Shader.hpp"
+#include "renderer/interface/IShader.hpp"
+#include <Metal/Metal.hpp>
+#include <Foundation/Foundation.hpp>
+#include <QuartzCore/QuartzCore.hpp>
+#include "platform/OSX/OSXWindow.hpp"
 
 namespace CanvasForge::Engine {
-  class MetalShader : public Shader {
+  class MetalShader : public IShader {
   public:
-    MetalShader() {
+    MetalShader();
+    MetalShader(MTL4::LibraryFunctionDescriptor* _function);
+    ~MetalShader() override;
 
-    }
-
-    ~MetalShader() override {
-      
-    }
-
-  private:
-    
+    MTL4::LibraryFunctionDescriptor* m_Function;
   };
 }
 

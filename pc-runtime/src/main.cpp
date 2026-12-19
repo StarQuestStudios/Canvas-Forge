@@ -8,13 +8,25 @@ namespace CFPCRuntime {
     ~Runtime() {}
 
     void Init() override {
+      CanvasForge::Engine::IShader* vertexShader = CanvasForge::Engine::Engine::m_Renderer->m_Device->CreateShader("/Users/tareklaun/Documents/Canvas-Forge/Triangle.metallib", "vertex_main");
+      CanvasForge::Engine::IShader* fragmentShader = CanvasForge::Engine::Engine::m_Renderer->m_Device->CreateShader("/Users/tareklaun/Documents/Canvas-Forge/Triangle.metallib", "fragment_main");
 
+      pipeline = CanvasForge::Engine::Engine::m_Renderer->m_Device->CreatePipeline(vertexShader, fragmentShader);
     }
 
     void Update() override {
-      CanvasForge::Engine::Engine::m_Renderer->SubmitClearColor(CanvasForge::Engine::Vector3(1.0f, 0.0f, 0.1f));
 
-      CanvasForge::Engine::Engine::m_Renderer->DrawFrame(nullptr);
+      // CanvasForge::Engine::Engine::m_Renderer->PushRenderCommand(
+      //   std::make_unique<CanvasForge::Engine::ClearCommand>(CanvasForge::Engine::ClearCommand(0, 1, 0)));
+
+      // CanvasForge::Engine::Engine::m_Renderer->PushRenderCommand(
+      //   std::make_unique<CanvasForge::Engine::SubmitPipeline>(CanvasForge::Engine::SubmitPipeline(pipeline)));
+
+      // CanvasForge::Engine::Engine::m_Renderer->PushRenderCommand(
+      //   std::make_unique<CanvasForge::Engine::DrawQuad>(CanvasForge::Engine::DrawQuad()));
+
+      // // Render to Screen
+      CanvasForge::Engine::Engine::m_Renderer->SubmitFrame(nullptr);
     }
 
     void PhyUpdate() override {
@@ -24,6 +36,8 @@ namespace CFPCRuntime {
     void Shutdown() override {
 
     }
+
+    CanvasForge::Engine::IPipeline* pipeline;
   };
 }
 

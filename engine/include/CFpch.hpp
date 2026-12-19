@@ -36,9 +36,6 @@
 /* Engine */
 #include "Log.hpp"
 #include "core/Vector.hpp"
-#include "renderer/Mesh.hpp"
-#include "renderer/Buffer.hpp"
-#include "renderer/Renderer.hpp"
 #include "core/Uuid.hpp"
 #include "Application.hpp"
 #include "Engine.hpp"
